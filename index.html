@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ProcrastiNO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+<div id="authPage" class="auth-container">
+
+  <h1>⚡ ProcrastiNO</h1>
+  <h3>Login / Register</h3>
+
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+  <button onclick="register()">Register</button>
+
+</div>
+  
+<div class="app" id="mainApp" style="display:none;">
+
+  <!-- Sidebar -->
+    <div class="sidebar collapsed">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+    <h2>⚡ ProcrastiNO</h2>
+        <button class="nav-btn active" onclick="showPage('dashboard', this)">
+        🏠 <span>Dashboard</span>
+        </button>
+
+        <button class="nav-btn" onclick="showPage('report', this)">
+        📊 <span>Report</span>
+        </button>
+
+        <button class="nav-btn" onclick="showPage('settings', this)">
+        ⚙ <span>Settings</span>
+        </button>
+
+        <button onclick="toggleTheme()" class="nav-btn">
+  🌙 <span>Theme</span>
+</button>
+    </div>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="page">
+        <h1>Tasks</h1>
+        <div id="errorBox" style="color:red; margin:10px;"></div>
+        <input id="taskInput" placeholder="Task">
+        <input type="time" id="startTime">
+        <input type="time" id="endTime">
+        <button id="addBtn" onclick="addTask()">Add Task</button>
+        <h3 id="progress">Progress: 0%</h3>
+
+        <div id="taskList"></div>
+        </div>
+
+        <!-- Report -->
+        <div id="report" class="page" style="display:none;">
+        <h1>📊 Report</h1>
+
+        <div class="report-container">
+
+        <div class="report-tabs">
+
+          <button onclick="renderReport('daily')">
+            Daily
+          </button>
+
+          <button onclick="renderReport('weekly')">
+            Weekly
+          </button>
+
+          <button onclick="renderReport('monthly')">
+            Monthly
+          </button>
+
+        </div>
+
+        <div class="stats">
+        <div class="card completed">
+            <h3 id="completedCount">0</h3>
+            <p>Completed</p>
+        </div>
+
+        <div class="card missed">
+            <h3 id="missedCount">0</h3>
+            <p>Missed</p>
+        </div>
+
+        <div class="card pending">
+            <h3 id="pendingCount">0</h3>
+            <p>Pending</p>
+        </div>
+        </div>
+            <h3 id="productivityScore"></h3>
+            <h3 id="streakDisplay"></h3>
+            <h3 id="totalHours"></h3>
+            <h4 id="reportSuggestion"></h4>
+            <h4 id="aiInsight"></h4>
+        <div class="chart-box">
+        <canvas id="reportChart"></canvas>
+        </div>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="page" style="display:none;">
+      <h1>⚙ Settings</h1>
+
+      <input type="number" id="maxHours" placeholder="Max hours">
+      <button onclick="setMaxHours()">Save</button>
+      <button onclick="logout()">
+       Logout
+      </button>
+      <button onclick="deleteAccount()" style="background:red;">
+        Delete Account
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<script src="renderer.js"></script>
+</body>
+</html>

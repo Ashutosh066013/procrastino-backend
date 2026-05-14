@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task Alert</title>
+  <style>
+    body {
+      background: #1e1e1e;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .box {
+      border: 2px solid #00adb5;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #00adb5;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>⏰ Task Started</h2>
+  <p id="message"></p>
+  <button onclick="window.close()">OK</button>
+</div>
+
+<audio id="sound" preload="auto" src="https://www.soundjay.com/buttons/beep-01a.mp3"></audio>
+
+<script>
+const { ipcRenderer } = require("electron");
+
+ipcRenderer.on("popup-data", (event, msg) => {
+  document.getElementById("message").innerText = msg;
+
+  const audio = document.getElementById("sound");
+
+  // 🔊 Ensure reload + play
+  audio.pause();
+  audio.currentTime = 0;
+
+  const playPromise = audio.play();
+
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => {
+        console.log("Sound played");
+      })
+      .catch(err => {
+        console.log("Audio blocked:", err);
+      });
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #1f556b);
+  color: white;
+  text-align: center;
+}
+
+.input-box {
+  margin: 20px;
+}
+
+input, button {
+  padding: 10px;
+  margin: 5px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  background: linear-gradient(45deg, #00adb5, #00fff5);
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00fff5;
+}
+
+.task {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(0px);
+  margin: 10px auto;
+  padding: 12px;
+  width: 320px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.task:hover {
+  transform: scale(1.02);
+}
+
+.task.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+#reportChart {
+  width: 250px !important;
+  height: 250px !important;
+  margin: 20px auto;
+}
+.report-container {
+  margin-top: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.card {
+  width: 100px;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 25px rgba(255,255,255,0.2);
+}
+
+.completed {
+  background: #018967;
+  box-shadow: 0 0 5px #1f8a70;
+}
+
+.missed {
+  background: #ed043e;
+  box-shadow: 0 0 5px #b8405e;
+}
+
+.pending {
+  background: #de8b06;
+  box-shadow: 0 0 5px #f39c12;
+}
+
+.chart-box {
+  width: 260px;
+  margin: 25px auto;
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,255,255,0.2);
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 10;
+    transform: translateY(0);
+  }
+}
+
+.app {
+  display: flex;
+  padding-left: 12px;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, #0f2027, #203a43);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+.nav-btn {
+  background: none;
+  color: #ddd;
+  border: none;
+  text-align: left;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateX(5px);
+}
+
+.nav-btn.active {
+  background: #00adb5;
+  color: black;
+  font-weight: bold;
+  box-shadow: 0 0 10px #00adb5;
+}
+
+.toggle-btn {
+  margin-top: auto;
+  background: #222;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* collapsed sidebar */
+.sidebar.collapsed {
+  width: 70px;
+}
+
+/* hide text when collapsed */
+.sidebar.collapsed h2 {
+  display: none;
+}
+
+.sidebar.collapsed .nav-btn {
+  text-align: center;
+  font-size: 20px;
+}
+
+/* hide button text but keep emoji */
+.sidebar.collapsed .nav-btn span {
+  display: none;
+}
+
+.auth-container{
+  width:300px;
+  margin:80px auto;
+  padding:30px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 20px rgba(0,255,255,0.2);
+}
+
+.auth-container input{
+  width:90%;
+}
+
+/* LIGHT THEME */
+body.light {
+  background: #f5f5f5;
+  color: #111;
+}
+
+body.light .sidebar {
+  background: #ffffff;
+  color: black;
+}
+
+body.light .nav-btn {
+  color: black;
+}
+
+body.light .nav-btn.active {
+  background: #00adb5;
+  color: white;
+}
+
+body.light .task {
+  background: #ffffff;
+  color: black;
+}
+
+body.light .chart-box {
+  background: #ffffff;
+}
+
+.report-tabs{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.report-tabs button{
+  background:rgba(255,255,255,0.08);
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.report-tabs button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 12px rgba(0,255,255,0.4);
+}
+
+#productivityScore,
+#totalHours,
+#reportSuggestion{
+  margin-top:15px;
+  font-weight:bold;
+}
+
+.chart-box{
+  width:320px;
+  margin:25px auto;
+  padding:20px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 20px rgba(0,255,255,0.15);
+}
